@@ -50,7 +50,7 @@
     });
     window.addEventListener('unhandledrejection', event => error(event.reason));
     const script = document.createElement('script');
-    script.src = './Funkin.js?v=keyboard-loading-1';
+    script.src = './Funkin.js?v=ipad-loading-3';
     script.onerror = () => error('Could not download Funkin.js. Check your connection and reload.');
     script.onload = () => {
         if (failed) return;

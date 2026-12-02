@@ -23982,6 +23982,12 @@ TitleState.prototype = $extend(MusicBeatState.prototype,{
 	}
 	,transitioning: null
 	,update: function(elapsed) {
+        // Safari may suspend title music until a gesture. Its beat clock must
+        // not leave the credits' black overlay covering the title forever.
+        if (this.credGroup && !this.skippedIntro) {
+            this.introWait = (this.introWait || 0) + elapsed;
+            if (this.introWait > 3 && (!flixel_FlxG.sound.music || flixel_FlxG.sound.music._time <= 0)) this.skipIntro();
+        }
 		if(flixel_FlxG.sound.music != null) {
 			Conductor.songPosition = flixel_FlxG.sound.music._time;
 		}
@@ -158343,6 +158349,34 @@ polymod_backends_PolymodAssetType.AUDIO_SOUND = "AUDIO_SOUND";
 polymod_backends_PolymodAssetType.MANIFEST = "MANIFEST";
 polymod_backends_PolymodAssetType.TEMPLATE = "TEMPLATE";
 polymod_backends_PolymodAssetType.UNKNOWN = "UNKNOWN";
+// Keep transient image decode allocations bounded on touch devices.
+if (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0) {
+  (function() {
+    var original = lime_utils_AssetLibrary.prototype.loadImage;
+    var queue = [], active = 0;
+    function drain() {
+      while (active < 2 && queue.length) {
+        var job = queue.shift(); active++;
+        (function(job) {
+          var finished = false;
+          function release() { if (finished) return; finished = true; active--; setTimeout(drain,0); }
+          try {
+            original.call(job.library,job.id)
+              .onProgress(function(loaded,total) { job.promise.progress(loaded,total); })
+              .onComplete(function(image) { job.promise.complete(image); release(); })
+              .onError(function(error) { job.promise.error(error); release(); });
+          } catch (error) { job.promise.error(error); release(); }
+        })(job);
+      }
+    }
+    lime_utils_AssetLibrary.prototype.loadImage = function(id) {
+      var promise = new lime_app_Promise();
+      queue.push({library:this,id:id,promise:promise});
+      setTimeout(drain,0);
+      return promise.future;
+    };
+  })();
+}
 ApplicationMain.main();
 })(typeof exports != "undefined" ? exports : typeof window != "undefined" ? window : typeof self != "undefined" ? self : this, typeof window != "undefined" ? window : typeof global != "undefined" ? global : typeof self != "undefined" ? self : this);
 

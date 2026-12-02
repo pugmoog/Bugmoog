@@ -1,8 +1,42 @@
 (() => {
   'use strict';
   const C = window.BugmoogSaveCommon;
-  const nativeOpen = indexedDB.open.bind(indexedDB);
-  const nativeDelete = indexedDB.deleteDatabase.bind(indexedDB);
+  let nativeOpen = indexedDB.open.bind(indexedDB);
+  let nativeDelete = indexedDB.deleteDatabase.bind(indexedDB);
+  let memory = false;
+  const memoryURL = new URL('memory-idb.js', document.currentScript.src).href;
+  async function ensureStorage(prefix, notify) {
+    try {
+      const name = '__bugmoog_probe_' + C.uuid();
+      await new Promise((resolve, reject) => {
+        let request;
+        const timer = setTimeout(() => reject(new Error('Game database access timed out.')), 4000);
+        try { request = nativeOpen(name); } catch (error) { clearTimeout(timer); reject(error); return; }
+        request.onsuccess = () => { clearTimeout(timer); request.result.close(); nativeDelete(name); resolve(); };
+        request.onerror = () => { clearTimeout(timer); reject(request.error); };
+      });
+      return;
+    } catch (error) {
+      // Safari can deny third-party storage. Progress still commits to the host.
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script'); script.src = memoryURL;
+        script.onload = resolve; script.onerror = () => reject(new Error('Could not load the game database fallback.'));
+        document.head.appendChild(script);
+      });
+      memory = true;
+      installMemory(window);
+      nativeOpen = indexedDB.open.bind(indexedDB);
+      nativeDelete = indexedDB.deleteDatabase.bind(indexedDB);
+      scope(window, prefix, notify);
+    }
+  }
+  function installMemory(target) {
+    if (!memory) return false;
+    for (const [name, value] of Object.entries(window.BugmoogMemoryDB)) {
+      if (name === 'indexedDB' || name.startsWith('IDB')) Object.defineProperty(target, name, { configurable: true, writable: true, value });
+    }
+    return true;
+  }
   async function restore(prefix, databases) {
     for (const data of databases) {
       await new Promise((resolve, reject) => {
@@ -94,8 +128,9 @@
     const open = factory.open.bind(factory), remove = factory.deleteDatabase.bind(factory);
     const list = factory.databases?.bind(factory);
     const transaction = target.IDBDatabase.prototype.transaction;
-    const nameGetter = Object.getOwnPropertyDescriptor(target.IDBDatabase.prototype, 'name').get;
-    const realName = db => nameGetter.call(db);
+    const nameGetter = Object.getOwnPropertyDescriptor(target.IDBDatabase.prototype, 'name')?.get;
+    const realNames = new WeakMap();
+    const realName = db => nameGetter ? nameGetter.call(db) : realNames.get(db) || db.name;
     const mutated = new WeakSet();
     for (const method of ['put', 'add', 'delete', 'clear']) {
       const original = target.IDBObjectStore.prototype[method];
@@ -112,6 +147,11 @@
       r.addEventListener('upgradeneeded', () => r.transaction.addEventListener('complete', () => notify('dirty', name)));
       r.addEventListener('error', () => notify('error', 'Database ' + name + ': ' + (r.error?.message || 'could not open')));
       r.addEventListener('success', () => {
+        if (!nameGetter) {
+          realNames.set(r.result, r.result.name);
+          const name = r.result.name;
+          if (name.startsWith(prefix)) r.result.name = name.slice(prefix.length);
+        }
         r.result.addEventListener('versionchange', () => r.result.close());
       });
       return r;
@@ -121,7 +161,7 @@
       r.addEventListener('success', () => notify('deleted', name)); return r;
     } });
     if (list) Object.defineProperty(factory, 'databases', { configurable: true, value: async () => (await list()).filter(d => d.name.startsWith(prefix)).map(d => ({ name: d.name.slice(prefix.length), version: d.version })) });
-    Object.defineProperty(target.IDBDatabase.prototype, 'name', { configurable: true, get() { const name = realName(this); return name.startsWith(prefix) ? name.slice(prefix.length) : name; } });
+    if (nameGetter) Object.defineProperty(target.IDBDatabase.prototype, 'name', { configurable: true, get() { const name = realName(this); return name.startsWith(prefix) ? name.slice(prefix.length) : name; } });
     target.IDBDatabase.prototype.transaction = function(...args) {
       const tx = transaction.apply(this, args), name = realName(this);
       if (name.startsWith(prefix) && tx.mode === 'readwrite') {
@@ -131,7 +171,7 @@
       return tx;
     };
   }
-  window.BugmoogSaveDB = { restore, snapshot, scope, remove: name => new Promise((resolve, reject) => {
+  window.BugmoogSaveDB = { ensureStorage, installMemory, restore, snapshot, scope, remove: name => new Promise((resolve, reject) => {
     const r = nativeDelete(name);
     r.onsuccess = resolve; r.onerror = () => reject(r.error);
     r.onblocked = () => reject(new Error('An older game database is still open. Close other game tabs and retry.'));

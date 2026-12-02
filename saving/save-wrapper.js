@@ -14,6 +14,7 @@
   let port, record, hostOrigin, revision = 0, savedRevision = -1, timer, running, ready = false, disposed = false;
   const prefix = '__bugmoog_session_' + C.uuid() + ':';
   const windows = new Set(), databases = new Set(), dirty = new Map(), pending = new Map();
+  const changedDatabases = new Set();
   let sessionData = Object.create(null);
   function report(err) {
     const message = err.message || String(err);
@@ -61,14 +62,22 @@
     return new Promise((resolve, reject) => {
       const timeout = setTimeout(() => { pending.delete(id); reject(new Error('The launching website did not confirm the save.')); }, 20000);
       pending.set(id, { resolve, reject, timeout });
-      port.postMessage({ type: 'write', id, record });
+      port.postMessage({ type: 'write', id, record, changedDatabases: [...changedDatabases] });
     });
   }
+  let engineRunning;
   async function engineFlush() {
+    if (engineRunning) return engineRunning;
+    engineRunning = flushEngines();
+    try { await engineRunning; } finally { engineRunning = null; }
+  }
+  async function flushEngines() {
     for (const win of windows) {
       try {
         const manager = win.EJS_emulator?.started && win.EJS_emulator.gameManager;
-        if (manager) {
+        if (manager && win.BugmoogEmulatorSave) {
+          await win.BugmoogEmulatorSave();
+        } else if (manager) {
           await manager.saveSaveFiles();
           if (manager.FS?.syncfs) await new Promise((resolve, reject) => manager.FS.syncfs(false, err => err ? reject(err) : resolve()));
         }
@@ -101,12 +110,15 @@
       for (const name of names) {
         const generation = dirty.get(name);
         const data = await D.snapshot(prefix, name);
+        if (generation !== undefined) changedDatabases.add(name);
         record.databases = record.databases.filter(x => x.name !== name);
         if (data) record.databases.push(data);
         if (dirty.get(name) === generation) dirty.delete(name);
       }
-      if (savedRevision !== start || names.length) {
-        await sendRecord(); savedRevision = start;
+      // A forced snapshot is a read when the game has not changed. Writing it
+      // would replace a newer save made in another tab with this stale record.
+      if (savedRevision !== start) {
+        await sendRecord(); savedRevision = start; changedDatabases.clear();
         document.getElementById('game-save-error').hidden = true;
       }
     })();
@@ -207,7 +219,7 @@
         }
       });
       win.EJS_disableDatabases = true; // HTTP cache handles emulator assets; archives contain progress only.
-      D.scope(win, prefix, notice);
+      if (!D.installMemory(win)) D.scope(win, prefix, notice);
       installWorkers(win, prefix, notice, D.scope, win.location.href);
       if (win.SharedWorker) win.SharedWorker = function() { warn('Shared-worker saves are not supported.'); throw new win.DOMException('Shared workers cannot safely save for this website.', 'NotSupportedError'); };
       if (win.navigator.serviceWorker) win.navigator.serviceWorker.register = async () => { warn('This game uses a service worker; offline saves are not included.'); throw new win.DOMException('Service workers are disabled inside Bugmoog games.', 'NotSupportedError'); };
@@ -246,6 +258,7 @@
     record.cookies = Object.assign(Object.create(null), record.cookies);
     local = storage(record.local, changed, window);
     transient = storage(sessionData, () => {}, window);
+    await D.ensureStorage(prefix, notice);
     if (/^__bugmoog_session_[a-f0-9-]+:$/.test(record.cachePrefix || '')) {
       for (const db of record.databases) await D.remove(record.cachePrefix + db.name);
     }
@@ -260,7 +273,9 @@
       if (disposed) return;
       if (!windows.has(frame.contentWindow)) { warn('This game did not load its save integration.'); report(new Error('This game did not load its save integration.')); }
     });
-    frame.src = url.href;
+    const launchURL = new URL(url.href);
+    if (/\/games\/eaglercraft\/?$/.test(url.pathname)) launchURL.searchParams.set('build', 'mc27-stream1');
+    frame.src = launchURL.href;
     changed();
   }
   async function dispose() {

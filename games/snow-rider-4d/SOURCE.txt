@@ -1,0 +1,1 @@
+Bundled from the previously referenced drippy-cat/snowrider3D CDN revision c82fe583cbffafa502b0aa3ed2da0053972e0c80. Core game files are unchanged. Distribution SDK and telemetry fallback files are local.

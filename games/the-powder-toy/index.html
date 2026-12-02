@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <script src="../../saving/save-runtime.js?v=5.4-save1"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Powder Toy — Single Thread</title>
-<style>html,body{margin:0;background:#111;color:#eee;font:14px system-ui}body{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}#loading{padding:20px;max-width:90vw;overflow-wrap:anywhere}progress{width:100%}canvas{max-width:100vw;height:auto;image-rendering:pixelated;outline:none}canvas[hidden],#loading[hidden]{display:none}</style></head><body>
+<style>html,body{height:100%;overflow:hidden;margin:0;background:#111;color:#eee;font:14px system-ui}body{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0;justify-content:center}#loading{padding:20px;max-width:90vw;overflow-wrap:anywhere}progress{width:100%}canvas{max-width:100vw;max-height:100dvh;height:auto;image-rendering:pixelated;outline:none}canvas[hidden],#loading[hidden]{display:none}</style></head><body>
 <div id="loading" role="status"><div id="status">Loading game engine…</div><progress id="progress" max="100"></progress><button id="retry" hidden onclick="location.reload()">Reload</button></div>
 <canvas id="canvas" tabindex="0" hidden></canvas>
 <script>
@@ -10,7 +10,14 @@ const canvas=document.getElementById('canvas'),loading=document.getElementById('
 let lastProgress=Date.now(),ready=false,failed=false;
 function showError(error){failed=true;clearInterval(watchdog);loading.hidden=false;statusText.textContent='Unable to start: '+(error?.message||error);progress.hidden=true;document.getElementById('retry').hidden=false;console.error(error);}
 const watchdog=setInterval(()=>{if(!ready&&!failed&&Date.now()-lastProgress>90000){statusText.textContent='Still waiting. Loading may be stalled; you can wait or reload.';document.getElementById('retry').hidden=false;}},5000);
-window.mark_presentable=()=>{if(failed)return;ready=true;clearInterval(watchdog);canvas.hidden=false;loading.hidden=true;canvas.focus();};
+function fitCanvas(){
+ if(!canvas.width||!canvas.height)return;
+ const scale=Math.min(innerWidth/canvas.width,innerHeight/canvas.height);
+ canvas.style.width=(canvas.width*scale)+'px';canvas.style.height=(canvas.height*scale)+'px';
+}
+window.addEventListener('resize',fitCanvas);
+new MutationObserver(fitCanvas).observe(canvas,{attributes:true,attributeFilter:['width','height']});
+window.mark_presentable=()=>{if(failed)return;ready=true;clearInterval(watchdog);canvas.hidden=false;loading.hidden=true;fitCanvas();canvas.focus();};
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('pointerdown',()=>canvas.focus());
 window.addEventListener('error',e=>{if(e.message)showError(e.message);});

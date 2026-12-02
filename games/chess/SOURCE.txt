@@ -1,0 +1,6 @@
+Chess
+Downloaded 2026-12-01 for the local Bugmoog patch.
+Source: https://github.com/strongdogxp/strongdogxp.github.io/tree/master/html/chess/game
+Strongdog-hosted browser chess; an alternative to the website named in the request. Original license retained.
+Save integration: ../../saving/save-runtime.js.
+No commit or push performed.

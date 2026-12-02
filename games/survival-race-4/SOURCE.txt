@@ -1,0 +1,2 @@
+Existing Survival Race engine from https://github.com/z-f3-f1/1/tree/main/Build
+Upstream .br files contain uncompressed WASM and Unity data; bundled with matching extensions. Replaced the blob URL launcher that made Unity locateFile return undefined on startup.

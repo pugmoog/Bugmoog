@@ -1,0 +1,6 @@
+Plants vs. Zombies
+Downloaded 2026-12-01 for the local Bugmoog patch.
+Source: https://github.com/Caleb-Guyer/plants-vs-zombies-web
+Community PvZ-Portable engine, custom 0.2.6-web-spare.1. Current linked source archives and license notices retained. Original game resources bundled by upstream. Pure JavaScript SHA-256 fallback added for HTTP preview integrity checks; MIT license retained. Desktop title screen verified.
+Save integration: ../../saving/save-runtime.js.
+No commit or push performed.

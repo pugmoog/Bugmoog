@@ -1,0 +1,6 @@
+Breaking the Bank
+Downloaded 2026-12-01 for the local Bugmoog patch.
+Source: https://github.com/strongdogxp/strongdogxp.github.io/tree/master/swf/breaking%20the%20bank/game
+Earlier Henry Stickmin SWF with shared local Ruffle; separate from The Henry Stickmin Collection.
+Save integration: ../../saving/save-runtime.js.
+No commit or push performed.

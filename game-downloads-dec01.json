@@ -1,0 +1,315 @@
+[
+  {
+    "id": "impossible-quiz",
+    "name": "The Impossible Quiz",
+    "source": "https://github.com/strongdogxp/strongdogxp.github.io/tree/master/html/impossiblequiz/game",
+    "notes": "Original SWF; local current Ruffle runtime.",
+    "files": 4,
+    "bytes": 4988890,
+    "entry": "games/impossible-quiz/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Game/title screen rendered in the desktop browser startup check. Full gameplay and saving were not certified.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Byte progress / runtime progress, hidden on ready",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 18,
+      "errors": [],
+      "error": null
+    }
+  },
+  {
+    "id": "stickman-hook",
+    "name": "Stickman Hook",
+    "source": "https://github.com/strongdogxp/strongdogxp.github.io/tree/master/html/stickman-hook/game",
+    "notes": "Browser bundle. Portal splash removed; local platform adapter, no ads.",
+    "files": 66,
+    "bytes": 4535569,
+    "entry": "games/stickman-hook/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Game/title screen rendered in the desktop browser startup check. Full gameplay and saving were not certified.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Byte progress / runtime progress, hidden on ready",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 6,
+      "errors": [],
+      "error": null
+    }
+  },
+  {
+    "id": "bad-dolls",
+    "name": "Bad Dolls",
+    "source": "https://unblocked-games.s3.amazonaws.com/games/2024/shareddreams/bad-dolls/index.html",
+    "notes": "GameMaker HTML5 bundle. All referenced startup scripts, textures, OGG and MP3 files downloaded. Source save INI unavailable; initialized an empty local [game] configuration. Desktop startup checked with no missing files.",
+    "files": 165,
+    "bytes": 36177062,
+    "entry": "games/bad-dolls/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Title screen renders without startup errors or missing files. Local default save configuration initialized.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Existing GameMaker bar",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 0,
+      "errors": [],
+      "error": null
+    }
+  },
+  {
+    "id": "ngu-idle",
+    "name": "NGU Idle",
+    "source": "https://cache.armorgames.com/files/games/ngu-idle-18444/index.html?v=1559319416",
+    "notes": "Older Armor Games asm.js browser build; local guest adapter; cloud accounts and purchases unavailable. Desktop startup checked without runtime errors.",
+    "files": 9,
+    "bytes": 10438281,
+    "entry": "games/ngu-idle/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Intro and PLAY screen render without startup errors. Local guest adapter; accounts and purchases unavailable.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Byte progress / runtime progress, hidden on ready",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 10,
+      "errors": [],
+      "error": null
+    }
+  },
+  {
+    "id": "sandboxels",
+    "name": "Sandboxels",
+    "source": "https://github.com/R74nCom/sandboxels",
+    "notes": "Developer browser source. Online mods/community services remain external.",
+    "files": 705,
+    "bytes": 53758837,
+    "entry": "games/sandboxels/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Canvas and element controls render. Upstream embed warning appears and can be dismissed. Local source, mods and license included.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Byte progress / runtime progress, hidden on ready",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 1,
+      "errors": [],
+      "error": null
+    }
+  },
+  {
+    "id": "seven-days-without-rain",
+    "name": "Seven Days Without Rain",
+    "source": "https://cache.armorgames.com/files/games/7-days-without-rain-16070.swf?v=1410202897",
+    "notes": "Original SWF with shared local Ruffle.",
+    "files": 3,
+    "bytes": 2312496,
+    "entry": "games/seven-days-without-rain/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Game/title screen rendered in the desktop browser startup check. Full gameplay and saving were not certified.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Byte progress / runtime progress, hidden on ready",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 103,
+      "errors": [],
+      "error": null
+    }
+  },
+  {
+    "id": "chess",
+    "name": "Chess",
+    "source": "https://github.com/strongdogxp/strongdogxp.github.io/tree/master/html/chess/game",
+    "notes": "Strongdog-hosted browser chess; an alternative to the website named in the request. Original license retained.",
+    "files": 33,
+    "bytes": 277930,
+    "entry": "games/chess/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Game/title screen rendered in the desktop browser startup check. Full gameplay and saving were not certified.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Byte progress / runtime progress, hidden on ready",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 1,
+      "errors": [],
+      "error": null
+    }
+  },
+  {
+    "id": "plants-vs-zombies",
+    "name": "Plants vs. Zombies",
+    "source": "https://github.com/Caleb-Guyer/plants-vs-zombies-web",
+    "notes": "Community PvZ-Portable engine, custom 0.2.6-web-spare.1. Current linked source archives and license notices retained. Original game resources bundled by upstream. Pure JavaScript SHA-256 fallback added for HTTP preview integrity checks; MIT license retained. Desktop title screen verified.",
+    "files": 83,
+    "bytes": 257584364,
+    "entry": "games/plants-vs-zombies/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Selected Caleb-Guyer browser remake reaches CLICK TO START. Added an HTTP-compatible SHA-256 integrity fallback. Current linked source archives and license notices retained.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Existing bundle percentage",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 0,
+      "errors": [],
+      "error": null
+    }
+  },
+  {
+    "id": "shady-bears",
+    "name": "Shady Bears",
+    "source": "https://226945fb-0ebd-4d94-8f93-d1f07b1fbbfe.gdn.poki.com/d18bca9a-edeb-424c-81f0-7e2ba6ed9821/index.html",
+    "notes": "Official Poki SWF and touch controls. Shared current local Ruffle; analytics disabled, no ads.",
+    "files": 16,
+    "bytes": 3838034,
+    "entry": "games/shady-bears/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Game/title screen rendered in the desktop browser startup check. Full gameplay and saving were not certified.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Byte progress / runtime progress, hidden on ready",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 37,
+      "errors": [],
+      "error": null
+    }
+  },
+  {
+    "id": "breaking-the-bank",
+    "name": "Breaking the Bank",
+    "source": "https://github.com/strongdogxp/strongdogxp.github.io/tree/master/swf/breaking%20the%20bank/game",
+    "notes": "Earlier Henry Stickmin SWF with shared local Ruffle; separate from The Henry Stickmin Collection.",
+    "files": 3,
+    "bytes": 3179140,
+    "entry": "games/breaking-the-bank/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Game/title screen rendered in the desktop browser startup check. Full gameplay and saving were not certified.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Byte progress / runtime progress, hidden on ready",
+    "menu": "henryStickminMenu",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 20,
+      "errors": [],
+      "error": null
+    }
+  },
+  {
+    "id": "escaping-the-prison",
+    "name": "Escaping the Prison",
+    "source": "https://github.com/strongdogxp/strongdogxp.github.io/tree/master/swf/escaping%20the%20prison/game",
+    "notes": "Earlier Henry Stickmin SWF with shared local Ruffle; separate from The Henry Stickmin Collection.",
+    "files": 3,
+    "bytes": 9735714,
+    "entry": "games/escaping-the-prison/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Game/title screen rendered in the desktop browser startup check. Full gameplay and saving were not certified.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Byte progress / runtime progress, hidden on ready",
+    "menu": "henryStickminMenu",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 26,
+      "errors": [],
+      "error": null
+    }
+  },
+  {
+    "id": "stealing-the-diamond",
+    "name": "Stealing the Diamond",
+    "source": "https://github.com/strongdogxp/strongdogxp.github.io/tree/master/swf/stealing%20the%20diamond/game",
+    "notes": "Earlier Henry Stickmin SWF with shared local Ruffle; separate from The Henry Stickmin Collection.",
+    "files": 3,
+    "bytes": 14590571,
+    "entry": "games/stealing-the-diamond/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Game/title screen rendered in the desktop browser startup check. Full gameplay and saving were not certified.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Byte progress / runtime progress, hidden on ready",
+    "menu": "henryStickminMenu",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 18,
+      "errors": [],
+      "error": null
+    }
+  },
+  {
+    "id": "infiltrating-the-airship",
+    "name": "Infiltrating the Airship",
+    "source": "https://github.com/strongdogxp/strongdogxp.github.io/tree/master/swf/infiltrating%20the%20airship/game",
+    "notes": "Earlier Henry Stickmin SWF with shared local Ruffle; separate from The Henry Stickmin Collection.",
+    "files": 4,
+    "bytes": 29791625,
+    "entry": "games/infiltrating-the-airship/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Game/title screen rendered in the desktop browser startup check. Full gameplay and saving were not certified. Optional Newgrounds service requests can still fail.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Byte progress / runtime progress, hidden on ready",
+    "menu": "henryStickminMenu",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 17,
+      "errors": [],
+      "error": null
+    }
+  },
+  {
+    "id": "fleeing-the-complex",
+    "name": "Fleeing the Complex",
+    "source": "https://github.com/strongdogxp/strongdogxp.github.io/tree/master/swf/fleeing%20the%20complex/game",
+    "notes": "Earlier Henry Stickmin SWF with shared local Ruffle; separate from The Henry Stickmin Collection.",
+    "files": 4,
+    "bytes": 34539458,
+    "entry": "games/fleeing-the-complex/index.html",
+    "verification": {
+      "status": "Opened",
+      "detail": "Game/title screen rendered in the desktop browser startup check. Full gameplay and saving were not certified. Optional Newgrounds service requests can still fail.",
+      "platform": "desktop Chromium; no additional iPad simulator sessions"
+    },
+    "menuAdded": "2026-12-02",
+    "loading": "Byte progress / runtime progress, hidden on ready",
+    "menu": "henryStickminMenu",
+    "loadingCheck": {
+      "indicatorHiddenWhenReady": true,
+      "samples": 19,
+      "errors": [],
+      "error": null
+    }
+  }
+]

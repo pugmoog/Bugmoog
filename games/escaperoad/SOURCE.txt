@@ -1,0 +1,3 @@
+Escape Road, bundled 25011401 build.
+
+2026-12-01 follow-up: local SDK adapter restores v5 initialization defaults from https://games.1games.io/lib/gmsoftsdk_v5.js, including sourceHtml and allow_play string. Without these the Unity runtime displays a publisher PLAY GAME redirect instead of gameplay. The local adapter redirects the exact publisher SDK script URL back to its local copy when Unity bootstraps it again. No Unity hostname override or game binary patch.

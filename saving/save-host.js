@@ -45,16 +45,35 @@
     pending.clear();
 
   }
-  async function write(record) {
+  async function write(record, changedDatabases) {
     C.validate(record);
     if (!active || record.game !== active.game) throw new Error('Wrong save destination.');
     const db = await openDB(), tx = db.transaction('games', 'readwrite'), complete = C.done(tx);
     const games = tx.objectStore('games');
     const old = await C.req(games.get(record.game));
-    // Tabs may play independently. The last completed save wins atomically.
+    // Merge only this tab's edits so flushing an older tab cannot undo another tab.
+    function mergeValues(previous, incoming, current) {
+      const result = { ...current };
+      for (const key of new Set([...Object.keys(previous), ...Object.keys(incoming)])) {
+        if (JSON.stringify(previous[key]) === JSON.stringify(incoming[key])) continue;
+        if (Object.hasOwn(incoming, key)) result[key] = incoming[key]; else delete result[key];
+      }
+      return result;
+    }
+    const baseline = active.record;
+    const merged = old ? {
+      ...record,
+      local: mergeValues(baseline.local, record.local, old.local),
+      cookies: mergeValues(baseline.cookies, record.cookies, old.cookies)
+    } : record;
+    if (old && Array.isArray(changedDatabases)) {
+      const names = new Set(changedDatabases);
+      merged.databases = [...old.databases.filter(db => !names.has(db.name)), ...record.databases.filter(db => names.has(db.name))];
+    }
     const revision = (old?.revision || 0) + 1;
-    games.put({ ...record, revision, updatedAt: new Date().toISOString() });
+    games.put({ ...merged, revision, updatedAt: new Date().toISOString() });
     await complete;
+    active.record = structuredClone(record);
     lastError = ''; document.getElementById('save-error').hidden = true;
   }
   function request(type) {
@@ -80,7 +99,7 @@
       }
       chain = chain.then(async () => {
         if (data.type === 'write') {
-          try { await write(data.record); channel?.postMessage({ type: 'ack', id: data.id }); }
+          try { await write(data.record, data.changedDatabases); channel?.postMessage({ type: 'ack', id: data.id }); }
           catch (err) { error(err, true); channel?.postMessage({ type: 'ack', id: data.id, error: err.message }); }
         } else if (data.type === 'error') error(new Error(data.message), true);
         else if (data.type === 'legacy') {

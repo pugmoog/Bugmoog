@@ -1,3 +1,7 @@
-Copied unchanged from Downloads/26.3.html to index.html on 2026-10-30.
-The supplied HTML embeds its game payload and has no external script tags.
-No gameplay testing performed.
+Original 26.3 standalone HTML supplied on 2026-10-30.
+
+The embedded game modules and EPK assets were extracted without changing their decoded bytes. index.html streams gzip-compressed modules using native DecompressionStream rather than decoding base64 and Brotli inside the page. runtime/manifest.json records decoded SHA-256 hashes. The original page used 78 MB of inline payloads; the launcher is now about 160 KB.
+
+Safari versions that cannot compile the 26.3 runtime use legacy.html, with the previously bundled 1.8 JavaScript client and assets. Its world/resource-pack databases are separate from 26.3.
+
+Use HTTPS or localhost for the modern client: filesystem initialization stalled in iPadOS 27 WebKit over non-secure LAN HTTP.

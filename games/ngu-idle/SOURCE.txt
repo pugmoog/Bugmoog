@@ -1,0 +1,7 @@
+NGU Idle
+Downloaded 2026-12-01 for the local Bugmoog patch.
+Source: https://cache.armorgames.com/files/games/ngu-idle-18444/index.html?v=1559319416
+Older Armor Games asm.js browser build; local guest adapter; cloud accounts and purchases unavailable. Desktop startup checked without runtime errors.
+Save integration: ../../saving/save-runtime.js.
+No commit or push performed.
+Local menu integration 2026-12-02. Startup progress uses the shared local loading indicator.

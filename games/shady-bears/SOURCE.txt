@@ -1,0 +1,7 @@
+Shady Bears
+Downloaded 2026-12-01 for the local Bugmoog patch.
+Source: https://226945fb-0ebd-4d94-8f93-d1f07b1fbbfe.gdn.poki.com/d18bca9a-edeb-424c-81f0-7e2ba6ed9821/index.html
+Official Poki SWF and touch controls. Shared current local Ruffle; analytics disabled, no ads.
+Save integration: ../../saving/save-runtime.js.
+No commit or push performed.
+Local menu integration 2026-12-02. Startup progress uses the shared local loading indicator.

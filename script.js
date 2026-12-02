@@ -13,7 +13,7 @@ let gamePopularity = {};
 
 function setupStats() {
   statsFrame = document.createElement("iframe");
-  statsFrame.src = weburl + "analytics.html?v=weekly";
+  statsFrame.src = weburl + "analytics.html?v=mc27";
   statsFrame.hidden = true;
   statsFrame.setAttribute("aria-hidden", "true");
   statsFrame.tabIndex = -1;
@@ -81,7 +81,7 @@ async function loadPageGeneral(url) {
   launchingGame = true;
   try { await window.BugmoogSaves.prepare(url); }
   catch (error) { window.BugmoogSaves.error(error); launchingGame = false; return; }
-  gamePageFrame.src = weburl + "game-page.html?game=" + encodeURIComponent(url);
+  gamePageFrame.src = weburl + "game-page.html?v=mc27-stream1&game=" + encodeURIComponent(url);
   openGameViewport();
   gamePageFrame.style.display = "block";
   launchingGame = false;
@@ -183,8 +183,21 @@ async function closePage() {
 
 // Load game buttons
 const games = [
+  {"name": "The Impossible Quiz", "id": "impossible-quiz", "image": "impossible-quiz.png", "category": "Puzzle", "added": "2026-12-02"},
+  {"name": "Stickman Hook", "id": "stickman-hook", "image": "stickman-hook.jpg", "category": "Action", "added": "2026-12-02"},
+  {"name": "Bad Dolls", "id": "bad-dolls", "image": "bad-dolls.png", "category": "Action", "added": "2026-12-02"},
+  {"name": "NGU Idle", "id": "ngu-idle", "image": "ngu-idle.png", "category": "Strategy", "added": "2026-12-02"},
+  {"name": "Sandboxels", "id": "sandboxels", "image": "sandboxels.png", "category": "Casual", "added": "2026-12-02"},
+  {"name": "Seven Days Without Rain", "id": "seven-days-without-rain", "image": "seven-days-without-rain.png", "category": "Story", "added": "2026-12-02"},
+  {"name": "Chess", "id": "chess", "image": "chess.png", "category": "Strategy", "added": "2026-12-02"},
+  {"name": "Plants vs. Zombies", "id": "plants-vs-zombies", "image": "plants-vs-zombies.png", "category": "Strategy", "added": "2026-12-02"},
+  {"name": "Shady Bears", "id": "shady-bears", "image": "shady-bears.png", "category": "Action", "added": "2026-12-02"},
+  {"name": "Henry Stickmin", "menu": "henryStickminMenu", "image": "henry-stickmin.jpg", "category": "Story", "added": "2026-12-02"},
+
+  { name: "Pokémon FireRed", id: "pokemon-firered", image: "firered.webp", category: "Story", added: "2026-12-01" },
+  { name: "Laser Minis", id: "laser-minis", image: "laser-minis.png", category: "Action", added: "2026-12-01" },
   { name: "Pokémon Emerald", id: "pokemon-emerald", image: "emerald.jpg", category: "Story", added: "2026-10-30" },
-  { name: "Red vs Blue", id: "red-vs-blue", image: "redblue.png", category: "Casual", added: "2026-10-30" },
+  { name: "Red vs Blue", id: "red-vs-blue", image: "redblue.png", category: "Strategy", added: "2026-10-30" },
   { name: "Stick Ranger 2", id: "stick-ranger-2", image: "rangers.png", category: "Strategy", added: "2026-10-30" },
   { name: "Lines of Battle", id: "lines-of-battle", image: "lob.png", category: "Strategy", added: "2026-10-30" },
   { name: "The Powder Toy", id: "the-powder-toy", image: "the-powder-toy.png", category: "Casual", added: "2026-10-08" },
@@ -313,6 +326,7 @@ games.forEach(game => {
 
 function popularityFor(game) {
   if (game.id) return gamePopularity[game.id] || 0;
+  if (game.menu === "henryStickminMenu") return ["breaking-the-bank", "escaping-the-prison", "stealing-the-diamond", "infiltrating-the-airship", "fleeing-the-complex"].reduce((sum, id) => sum + (gamePopularity[id] || 0), 0);
   if (game.menu === "fnafMenu") return ["fnaf1", "fnaf2", "fnaf3", "fnaf4"].reduce((sum, id) => sum + (gamePopularity[id] || 0), 0);
   if (game.menu === "riddleMenu") return ["riddleschool1", "riddleschool2", "riddleschool3", "riddleschool4", "riddleschool5", "riddletransfer1", "riddletransfer2"].reduce((sum, id) => sum + (gamePopularity[id] || 0), 0);
   return gamePopularity.fnae || 0;

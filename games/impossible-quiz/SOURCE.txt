@@ -1,0 +1,7 @@
+The Impossible Quiz
+Downloaded 2026-12-01 for the local Bugmoog patch.
+Source: https://github.com/strongdogxp/strongdogxp.github.io/tree/master/html/impossiblequiz/game
+Original SWF; local current Ruffle runtime.
+Save integration: ../../saving/save-runtime.js.
+No commit or push performed.
+Local menu integration 2026-12-02. Startup progress uses the shared local loading indicator.

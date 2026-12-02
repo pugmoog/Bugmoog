@@ -1,0 +1,2 @@
+ROM: https://github.com/strongdogxp/strongdogxp.github.io/tree/master/html/pokemonfirered/game
+Uses the existing Emerald EmulatorJS/mGBA assets, with a distinct game ID and save record.

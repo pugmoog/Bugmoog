@@ -1,0 +1,6 @@
+Sandboxels
+Downloaded 2026-12-01 for the local Bugmoog patch.
+Source: https://github.com/R74nCom/sandboxels
+Developer browser source. Online mods/community services remain external.
+Save integration: ../../saving/save-runtime.js.
+No commit or push performed.

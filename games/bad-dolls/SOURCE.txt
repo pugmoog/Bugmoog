@@ -1,0 +1,6 @@
+Bad Dolls
+Downloaded 2026-12-01 for the local Bugmoog patch.
+Source: https://unblocked-games.s3.amazonaws.com/games/2024/shareddreams/bad-dolls/index.html
+GameMaker HTML5 bundle. All referenced startup scripts, textures, OGG and MP3 files downloaded. Source save INI unavailable; initialized an empty local [game] configuration. Desktop startup checked with no missing files.
+Save integration: ../../saving/save-runtime.js.
+No commit or push performed.

@@ -72,7 +72,7 @@
 
 <body> 
 <div id="unity-container" style="display: none;">
-	<canvas id="unity-canvas"></canvas> 
+	<canvas id="unity-canvas" tabindex="0"></canvas>
 </div>
 <div id="loadingBlock">
 	<div class="jss31 jss34 jss1">
@@ -118,7 +118,10 @@
 	<script> 
 		var progressElement = document.getElementById('progress_fill');
 		var container =	document.getElementById("unity-container");
-		var canvas =	document.getElementById("unity-canvas");
+		var canvas = document.getElementById("unity-canvas");
+        function focusCanvas() { window.focus(); canvas.focus({preventScroll:true}); }
+        canvas.addEventListener('pointerdown', focusCanvas);
+        window.addEventListener('focus', () => canvas.focus({preventScroll:true}));
 		var loadingBar = document.querySelector("#loadingBlock");
 		var progressBarFull = document.querySelector("#progress_fill");
 		var progress_text = document.querySelector(".gameloader-progress-info");
@@ -137,7 +140,7 @@
 			window.unityInstance = unityInstance;
 			setTimeout(function() {
 				loadingBar.style.display = "none";
-				window.focus();
+				focusCanvas();
 			}, 2000);
 			container.style.display = "block";
 		}).catch((message) => {

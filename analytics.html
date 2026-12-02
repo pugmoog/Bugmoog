@@ -5,10 +5,12 @@
 <script>
 (() => {
   const API = "https://d3txi12i3pqbxm.cloudfront.net/chet/bugmoog-stats/api";
-  const LOCAL = /^(localhost|127\.0\.0\.1|\[?::1\]?)$/.test(location.hostname);
+  let localPreview = false;
+  try { localPreview = parent.bugmoogLocal === true; } catch {}
+  const LOCAL = localPreview || /^(localhost|127\.0\.0\.1|\[?::1\]?)$/.test(location.hostname);
   const STORAGE_KEY = "bugmoog-analytics-id";
   let visitorId = localStorage.getItem(STORAGE_KEY);
-  if (!/^[a-f0-9-]{20,80}$/i.test(visitorId || "")) {
+  if (!LOCAL && !/^[a-f0-9-]{20,80}$/i.test(visitorId || "")) {
     visitorId = crypto.randomUUID();
     localStorage.setItem(STORAGE_KEY, visitorId);
   }

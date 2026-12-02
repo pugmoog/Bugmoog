@@ -1,0 +1,32 @@
+[
+  {
+    "file": "classes.wasm.gz",
+    "size": 29843315,
+    "decodedSize": 110968969,
+    "sha256": "37676f5be1415a6d68836a13ea2e14b7b9ceed01430aa6b2f46bec18dc62f9ee"
+  },
+  {
+    "file": "mesh-worker.wasm.gz",
+    "size": 4520314,
+    "decodedSize": 18124179,
+    "sha256": "3be7fabdfa02e47526e5ed991834dbbbcd9e937cab1707a81dd3d9f6b33c3f49"
+  },
+  {
+    "file": "server-worker.wasm.gz",
+    "size": 12709066,
+    "decodedSize": 44103735,
+    "sha256": "4a8b0aa53f10f6c8524d67878061ca982b7d72f5bc645365f4efe3ced6093ce1"
+  },
+  {
+    "file": "assets.epk",
+    "size": 7094869,
+    "decodedSize": 7094869,
+    "sha256": "0d1a98334511337495e71619c654f54cf1c48251e2c9aed63a61affcd33c9827"
+  },
+  {
+    "file": "sounds.epk",
+    "size": 25921893,
+    "decodedSize": 25921893,
+    "sha256": "94bc8bfcf4132c52c6d5f61f3f92e50532a6fad1f5bc901ee25a462db8ba4fc6"
+  }
+]

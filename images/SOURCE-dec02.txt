@@ -1,0 +1,11 @@
+Menu artwork added 2026-12-02:
+impossible-quiz.png: games/impossible-quiz/impossiblequiz.png (Strongdog source)
+stickman-hook.jpg: games/stickman-hook/unnamed.jpg (Strongdog source)
+bad-dolls.png: games/bad-dolls/html5game/splash.png (game artwork)
+sandboxels.png: games/sandboxels/icons/card.png (developer repository)
+ngu-idle.png: https://gamemedia.armorgames.com/18444/icn_heroimage.png
+seven-days-without-rain.png: https://gamemedia.armorgames.com/16070/icn_heroimage.png
+chess.png: https://raw.githubusercontent.com/strongdogxp/strongdogxp.github.io/master/img/chess.png
+henry-stickmin.jpg: https://raw.githubusercontent.com/strongdogxp/strongdogxp.github.io/master/img/breaking%20the%20bank.jpg
+plants-vs-zombies.png: browser capture of the downloaded game's canvas.
+shady-bears.png: browser capture of the downloaded game's Ruffle player.

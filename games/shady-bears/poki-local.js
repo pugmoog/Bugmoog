@@ -1,0 +1,1 @@
+window.PokiSDK={init:()=>Promise.resolve(),gameLoadingStart(){},gameLoadingFinished(){},gameLoadingProgress(){},gameplayStart(){},gameplayStop(){},commercialBreak:()=>Promise.resolve(),rewardedBreak:()=>Promise.resolve(false),happyTime(){},setDebug(){},captureError(){},getURLParam:n=>new URL(location.href).searchParams.get(n),shareableURL:()=>Promise.resolve(location.href)};

@@ -1,0 +1,4 @@
+fake-indexeddb 6.2.8 (Apache-2.0); https://github.com/dumbmatter/fakeIndexedDB
+Bundled as a browser IIFE with esbuild 0.28.2, target Safari 18. Used only when native game-frame IndexedDB is denied or times out.
+In-memory working data is snapshotted into the existing durable host save database. The game wrapper owns each instance.
+Worker-owned databases still use the existing worker integration; browser storage restrictions inside workers remain a limitation.

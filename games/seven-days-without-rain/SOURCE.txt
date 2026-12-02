@@ -1,0 +1,7 @@
+Seven Days Without Rain
+Downloaded 2026-12-01 for the local Bugmoog patch.
+Source: https://cache.armorgames.com/files/games/7-days-without-rain-16070.swf?v=1410202897
+Original SWF with shared local Ruffle.
+Save integration: ../../saving/save-runtime.js.
+No commit or push performed.
+Local menu integration 2026-12-02. Fits a centered 4:3 stage; forced showAll scaling and centered alignment. Startup progress uses the shared local loading indicator.

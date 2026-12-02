@@ -3788,7 +3788,7 @@
 						case 3:
 							return i = s.sent(), n = i.blocklist, r = i.country_exclusion, o = i.bidder_limitation, [2, {
 								blocklist: (null == n ? void 0 : n.split(/[\r\n]+/)) || [],
-								countryExclusion: (r.split(",") || []).map((function(e) {
+								countryExclusion: (typeof r === "string" ? r.split(",") : []).map((function(e) {
 									return e.toUpperCase()
 								})),
 								bidderLimitation: JSON.parse(o || "{}")

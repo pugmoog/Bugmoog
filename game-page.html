@@ -36,7 +36,7 @@
     <iframe
       tabindex="0"
       id="gameFrame"
-      allow="gamepad *;fullscreen;"
+      allow="gamepad *;fullscreen;screen-wake-lock *;"
       style="
         position:fixed;
         left: 0;
@@ -53,9 +53,15 @@
     </iframe>
 
     <script>
-      document.getElementById('gameFrame').addEventListener('load', () => {
-        if (matchMedia('(pointer: fine)').matches) document.getElementById('gameFrame').focus({ preventScroll: true });
-      });
+      function focusGame() {
+        const frame = document.getElementById('gameFrame');
+        frame.focus({ preventScroll: true });
+        try {
+          frame.contentWindow.focus();
+          frame.contentWindow.BugmoogFocusGame?.();
+        } catch {}
+      }
+      document.getElementById('gameFrame').addEventListener('load', focusGame);
 
       function onFullscreenChange(state) {
         console.log("detected fs change", state);
@@ -63,11 +69,12 @@
           document.getElementById("bk-button").style.display = "none";
           document.getElementById("fs-button").style.display = "none";
           console.log("removed buttons");
-          document.getElementById("gameFrame").contentWindow.focus();
+          focusGame();
         } else {
           document.getElementById("bk-button").style.display = "block";
           document.getElementById("fs-button").style.display = "block";
           console.log("readded buttons");
+          focusGame();
         }
       }
 
@@ -93,8 +100,8 @@
     </script>
 
     <p id="game-save-error" role="alert" hidden style="position:fixed;top:6vh;left:0;right:0;z-index:4;background:#fff;color:#a00000;padding:8px;margin:0"></p>
-    <script src="saving/save-common.js?v=5.4-save1"></script>
-    <script src="saving/save-idb.js?v=5.4-save1"></script>
-    <script src="saving/save-wrapper.js?v=5.4-save1"></script>
+    <script src="saving/save-common.js?v=5.4-save3"></script>
+    <script src="saving/save-idb.js?v=5.4-save3"></script>
+    <script src="saving/save-wrapper.js?v=5.4-save3"></script>
   </body>
 </html>

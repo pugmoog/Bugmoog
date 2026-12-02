@@ -1,0 +1,4 @@
+Web Dashers: https://github.com/web-dashers/web-dashers.github.io
+Downloaded 2026-12-01; existing Geometry Dash menu name, thumbnail, and game URL retained.
+
+Local compatibility changes: six short Vorbis sound effects are loaded as PCM WAV for WebKit. Skip preload requests for the absent secondary ground textures 1–7; all upstream primary textures are retained.

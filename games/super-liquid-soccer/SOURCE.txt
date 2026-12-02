@@ -1,0 +1,5 @@
+Current official Poki version e472dc42-1e20-4eb2-b8a2-d9abc539f402, downloaded 2026-12-01.
+https://0b040811-62eb-4a10-bd6e-d42395676be0.gdn.poki.com/e472dc42-1e20-4eb2-b8a2-d9abc539f402/
+Retrieved the game host through https://games.poki.com/458768/0b040811-62eb-4a10-bd6e-d42395676be0 with Referer https://poki.com/.
+The updated PCK contains res://Materials/player2026.shader; previous pack did not. Existing local SDK and save integration retained.
+PCK SHA256 dcf67c5406ec8fe3e766dc0cffd0b0109b1b7a5c313f991009fa32e84a633724
