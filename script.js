@@ -353,6 +353,7 @@ function sortGames() {
   gamesGrid.append(...elements);
 }
 
+document.querySelector("#sort-games").value = "newest";
 document.querySelector("#sort-games")?.addEventListener("change", sortGames);
 sortGames();
 
