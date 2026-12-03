@@ -14251,7 +14251,7 @@ keybinds["ArrowRight"] = ()=>{ // Change category
 	}
 	var nextCategory = nextButton.getAttribute("category");
 	selectCategory(nextCategory);
-	document.getElementById("categoryControls").focus();
+	document.getElementById("categoryControls").focus({preventScroll:true});
 }
 keybinds["ArrowLeft"] = ()=>{ // Change category
 	var currentButton = document.querySelector(".categoryButton[current='true']");
@@ -14296,7 +14296,7 @@ keybinds["KeyH"] = ()=>{ // Hide rendering
 	}
 	else {
 		loadingP.style.display = "none";
-		document.getElementById("canvasDiv").style.display = "block";
+		document.getElementById("canvasDiv").style.display = "flex";
 	}
 }
 keybinds["KeyT"] = ()=>{
@@ -17602,8 +17602,8 @@ behaviorRules = {
 			let x = evt.clientX - rect.left;
 			let y = evt.clientY - rect.top;
 
-			x = Math.floor((x / canvas.clientWidth) * (width+1));
-			y = Math.floor((y / canvas.clientHeight) * (height+1));
+			x = Math.floor((x / rect.width) * (width+1));
+			y = Math.floor((y / rect.height) * (height+1));
 
 			return {x:x, y:y};
 		}
@@ -19853,7 +19853,7 @@ for (var k = 0; k < b0.split(" AND ").length; k++) {
 		paused = true;
 		manualPaused = true;
 		editMode = false;
-		function focusGame() { document.getElementById("game").focus(); if(showingMenu) { closeMenu(); } }
+		function focusGame() { document.getElementById("game").focus({preventScroll:true}); if(showingMenu) { closeMenu(); } }
 
 		autoElements = {
 		"molten": { // Solid -> Liquid
@@ -20481,7 +20481,7 @@ window.onload = function() {
 	bgSelect.appendChild(document.getElementById("setting-bg-url"));
 
 	document.getElementById("loadingP").style.display = "none";
-	document.getElementById("canvasDiv").style.display = "block";
+	document.getElementById("canvasDiv").style.display = "flex";
 
 	clearAll();
 	// randomChoices = the keys of "elements" with any element with the category "tools" or the property excludeRandom set to true removed
@@ -20847,6 +20847,7 @@ window.onload = function() {
 }
 	</script>
 	<link rel="stylesheet" type="text/css" href="style.css?nocache=4">
+	<link rel="stylesheet" href="bugmoog-layout.css?v=dec03">
 <script>window.addEventListener("load",()=>requestAnimationFrame(()=>BugmoogLoading.ready()),{once:true});</script></head>
 
 <body>

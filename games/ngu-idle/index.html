@@ -7,7 +7,13 @@
     <script src="Build/UnityLoader.js"></script>
 	<script src="Build/ag.js"></script>
     <script>
-      var gameInstance = UnityLoader.instantiate("gameContainer", "Build/AG.json", {onProgress:(game,value)=>{BugmoogLoading.progress(value);if(value===1)requestAnimationFrame(()=>BugmoogLoading.ready());}});	  
+      var gameInstance = UnityLoader.instantiate("gameContainer", "Build/AG.json", {
+        compatibilityCheck(instance, ready, fail) {
+          if (UnityLoader.SystemInfo.hasWebGL) ready();
+          else UnityLoader.compatibilityCheck(instance, ready, fail);
+        },
+        onProgress:(game,value)=>{BugmoogLoading.progress(value);if(value===1)requestAnimationFrame(()=>BugmoogLoading.ready());}
+      });
      var ag = {authenticateUser:()=>Promise.resolve({uid:"0",username:"Guest"}),showStorefront:()=>gameInstance.SendMessage("AGAPI","onGuestPurchase"),setPurchaseHandler(){},retrievePurchases:()=>Promise.resolve([]),consume:()=>Promise.resolve({})};
 	  
 	  
